@@ -1,3 +1,12 @@
+## [1.14.1](https://github.com/Zhengqbbb/cz-git/compare/v1.14.0...v1.14.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* bump bundled js-yaml, minimatch, brace-expansion and ajv ([#268](https://github.com/Zhengqbbb/cz-git/issues/268)) ([6c9f800](https://github.com/Zhengqbbb/cz-git/commit/6c9f800f040ba5b8d1c9463b2c992f3ab74cf786))
+
+
+
 # [1.14.0](https://github.com/Zhengqbbb/cz-git/compare/v1.13.2...v1.14.0) (2026-08-22)
 
 
