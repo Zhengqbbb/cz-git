@@ -11,6 +11,11 @@ overrides:
   'import-meta-resolve': "4.1.0"
   'resolve-from': "5.0.0"
   'supports-color': "8.1.1"
+  'ajv@8': "^8.20.0"
+  'brace-expansion@1': "^1.1.22"
+  'js-yaml@4': "^4.3.2"
+  'lodash@4': "^4.18.1"
+  'minimatch@3': "^3.1.5"
 peerDependencyRules:
   ignoreMissing:
     - "@algolia/client-search"
@@ -23,8 +28,18 @@ peerDependencyRules:
     - "webpack"
 
 catalog:
+  "@types/minimist": "^1.2.5"
+  "@types/tmp": "^0.2.3"
+  "cachedir": "^2.4.0"
   # cosmiconfig > 8.2.0 will lead bundle size to 10MB +
   "cosmiconfig": "8.2.0"
+  "dedent": "^1.5.3"
+  "https-proxy-agent": "5.0.1"
+  "minimist": "^1.2.8"
+  "mkdirp": "^3.0.1"
+  "node-fetch-cjs": "3.3.2"
+  "pkg-dir": "5.0.0"
+  "tmp": "^0.2.7"
 
 catalogs:
   # As adapter cz-git needs keep with commitizen's inquirer (https://github.com/commitizen/cz-cli) same version
@@ -44,3 +59,43 @@ catalogs:
     "@commitlint/config-conventional": "^19.5.0"
     "@commitlint/resolve-extends": "^19.5.0"
     "@commitlint/types": "^19.5.0"
+
+  dev:
+    "@antfu/eslint-config": "^3.0.0"
+    "@types/node": "^22.5.2"
+    "bumpp": "^9.5.2"
+    "conventional-changelog-cli": "^5.0.0"
+    "eslint": "^9.9.1"
+    "fast-glob": "^3.3.2"
+    "js-yaml": "^4.3.2"
+    "lint-staged": "13.1.2"
+    "npm-run-all2": "^6.2.3"
+    "ora": "^8.1.0"
+    "pathe": "^1.1.2"
+    "pnpm": "^10.33.2"
+    "simple-git-hooks": "^2.11.1"
+    "ts-json-schema-generator": "^2.3.0"
+    "tsup": "^8.3.0"
+    "tsx": "^4.19.0"
+    "typescript": "^5.5.4"
+    "vitest": "^2.0.5"
+
+  docs:
+    "@iconify-json/carbon": "^1.1.21"
+    "@iconify-json/ri": "^1.1.12"
+    "@iconify-json/simple-icons": "^1.1.71"
+    "@types/markdown-it": "^13.0.1"
+    "@unocss/reset": "^0.56.1"
+    "@vite-pwa/vitepress": "^0.2.1"
+    "@vueuse/core": "^10.4.1"
+    "markdown-it-container": "^3.0.0"
+    "markdown-it-mark": "^3.0.1"
+    "medium-zoom": "^1.0.8"
+    "shiki": "0.14.4"
+    "sitemap": "^7.1.1"
+    "unocss": "^0.56.1"
+    "unplugin-vue-components": "^0.25.2"
+    "vite": "^4.4.9"
+    "vite-plugin-pwa": "^0.16.5"
+    "vitepress": "npm:@qbbsh/vitepress@1.0.0-beta.5-1"
+    "vue": "^3.3.4"

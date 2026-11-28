@@ -52,12 +52,12 @@
     "release:changelog": "conventional-changelog -p angular -i CHANGELOG.md -s"
   },
   "devDependencies": {
-    "@types/minimist": "^1.2.5",
-    "cachedir": "^2.4.0",
+    "@types/minimist": "catalog:",
+    "cachedir": "catalog:",
     "cz-git": "workspace:*",
-    "dedent": "^1.5.3",
+    "dedent": "catalog:",
     "inquirer": "catalog:inquirer",
-    "minimist": "^1.2.8",
-    "mkdirp": "^3.0.1"
+    "minimist": "catalog:",
+    "mkdirp": "catalog:"
   }
 }

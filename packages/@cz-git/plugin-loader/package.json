@@ -44,10 +44,10 @@
     "@commitlint/resolve-extends": "catalog:commitlint",
     "@commitlint/types": "catalog:commitlint",
     "@cz-git/inquirer": "workspace:*",
-    "@types/tmp": "^0.2.3",
+    "@types/tmp": "catalog:",
     "cosmiconfig": "catalog:",
-    "pkg-dir": "5.0.0",
-    "tmp": "^0.2.3"
+    "pkg-dir": "catalog:",
+    "tmp": "catalog:"
   },
   "publishConfig": {
     "access": "public"
