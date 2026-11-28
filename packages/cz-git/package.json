@@ -57,8 +57,8 @@
   "devDependencies": {
     "@cz-git/inquirer": "workspace:*",
     "@cz-git/loader": "workspace:*",
-    "https-proxy-agent": "5.0.1",
-    "node-fetch-cjs": "3.3.2",
+    "https-proxy-agent": "catalog:",
+    "node-fetch-cjs": "catalog:",
     "rimraf": "catalog:rimraf"
   }
 }
