@@ -45,7 +45,7 @@ export async function fetchOpenAIMessage(options: CommitizenGitOptions, prompt: 
             },
             method: 'POST',
             body: JSON.stringify(aiContext.payload),
-            signal: isNodeVersionInRange(18) ? AbortSignal?.timeout(AI_FETCH_TIMEOUT_MS) : undefined,
+            signal: AbortSignal.timeout(AI_FETCH_TIMEOUT_MS),
         })
 
         if (
@@ -79,8 +79,8 @@ export async function fetchOpenAIMessage(options: CommitizenGitOptions, prompt: 
         if (err.type === 'request-timeout')
             errorMsg += `. ${style.bold(style.underline('Request Timeout'))} \n${style.yellow('[tip]>>>: If your country is unable to request the OpenAI API.\nCLI support for using http proxy like \`http_proxy\`, \`all_proxy\`.\nOr setup proxy e.g')} ${style.cyan('\`npx czg --api-proxy="http://127.0.0.1:1080"\`')}`
 
-        if (!isNodeVersionInRange(16, 5))
-            errorMsg = 'Node.js version >= v16.5.0 is required'
+        if (!isNodeVersionInRange(22, 12))
+            errorMsg = 'Node.js version >= v22.12.0 is required'
 
         log('err', errorMsg)
         throw new Error(err.message)
