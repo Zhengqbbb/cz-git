@@ -142,9 +142,10 @@ https://raw.githubusercontent.com/Zhengqbbb/cz-git/refs/tags/{{ v }}/docs/public
 ## TypeScript template
 
 - `cz-git`, `czg` added in `v1.11.0`
-- Will use Node.js LTS version >= `v22.11.0` ==experimental feature==, **native TypeScript configuration file loading**<br>==Need injection of experimental options== `NODE_OPTIONS='--experimental-transform-types --disable-warning ExperimentalWarning'` to use
+- Uses Node.js **native TypeScript configuration file loading**:
+  - Node.js `>= v22.18.0` / `v24+`: erasable TypeScript syntax works out of the box without extra flags
+  - Node.js `v22.12.0` – `v22.17.x` (or non-erasable TypeScript syntax): inject `NODE_OPTIONS='--experimental-transform-types --disable-warning ExperimentalWarning'`
 - For details: [see Node.js documentation](https://nodejs.org/api/cli.html#--experimental-transform-types) | [Node.js TypeScript support roadmap](https://github.com/nodejs/loaders/issues/217)
-- ==TIP==: You can first use [ESM js](#javascript-template) configuration files as a transition for future TypeScript configuration files, and switch after Node.js runs TypeScript stably
 
 ::::: details Click to expand `NODE_OPTIONS` injection methods
 :::: code-group

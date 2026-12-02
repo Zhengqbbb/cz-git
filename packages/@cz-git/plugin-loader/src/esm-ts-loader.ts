@@ -25,15 +25,16 @@ export function esmTsLoader(): Loader {
             const isNodeLTSInRange = (() => {
                 if (!process.version.startsWith('v'))
                     return false
-                const major = process.version.split('.')[0].slice(1)
-                const minor = process.version.split('.')[1]
-                return Number(major) >= 22 && Number(minor) >= 10
+                const [majorStr, minorStr] = process.version.slice(1).split('.')
+                const major = Number(majorStr)
+                const minor = Number(minorStr)
+                return major > 22 || (major === 22 && minor >= 12)
             })()
             if (error?.code === 'ERR_UNKNOWN_FILE_EXTENSION') {
                 if (isNodeLTSInRange)
-                    console.log(style.gray(`Loading file: ${cfgPath}\nRequires injecting experimental NODE_OPTIONS env: --experimental-transform-types\nSee: ${style.underline('https://cz-git.qbb.sh/config/#typescript-template')}`))
+                    console.log(style.gray(`Loading file: ${cfgPath}\nRequires injecting experimental NODE_OPTIONS env: --experimental-transform-types (or Node.js >= v22.18.0 for erasable TypeScript syntax)\nSee: ${style.underline('https://cz-git.qbb.sh/config/#typescript-template')}`))
                 else
-                    console.log(style.gray(`Loading file: ${cfgPath}\n1. Requires Node.js version >= v22.10.0\n2. Inject experimental NODE_OPTIONS env: --experimental-transform-types\nSee: ${style.underline('https://cz-git.qbb.sh/config/#typescript-template')}`))
+                    console.log(style.gray(`Loading file: ${cfgPath}\n1. Requires Node.js version >= v22.12.0\n2. Inject experimental NODE_OPTIONS env: --experimental-transform-types (or Node.js >= v22.18.0)\nSee: ${style.underline('https://cz-git.qbb.sh/config/#typescript-template')}`))
                 return {}
             }
             else {
