@@ -110,7 +110,9 @@ export function useModelStrategy(options: CommitizenGitOptions, prompt: string) 
 
     return {
         payload,
-        url: `${options.apiEndpoint}/chat/completions`,
+        // Accept endpoints saved with a trailing slash (e.g. `http://localhost:11434/v1/`);
+        // a doubled slash (`/v1//chat/completions`) is a 404 on many servers.
+        url: `${options.apiEndpoint?.replace(/\/+$/, '')}/chat/completions`,
     }
 }
 

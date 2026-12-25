@@ -30,6 +30,13 @@ describe('useModelStrategy()', () => {
         })
     })
 
+    it('should not double the slash when apiEndpoint ends with `/`', () => {
+        for (const apiEndpoint of ['http://localhost:8000/v1/', 'http://localhost:8000/v1//']) {
+            const { url } = useModelStrategy({ ...useOptions(), apiEndpoint }, 'diff')
+            expect(url).toBe('http://localhost:8000/v1/chat/completions')
+        }
+    })
+
     it('should add a field which is not in the default payload', () => {
         const { payload } = useModelStrategy(
             useOptions({ reasoning_effort: 'low' }),
