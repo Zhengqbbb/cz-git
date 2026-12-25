@@ -251,12 +251,13 @@ export function previewMessage(msg: string, confirmColorize = false) {
     console.info(`\n${SEP}\n${msg}\n${SEP}\n`)
 }
 
-export function isNodeVersionInRange(pMajor = 12, pMinor?: number) {
-    if (!process.version.startsWith('v'))
+export function isNodeVersionInRange(pMajor = 22, pMinor?: number, nodeVersion = process.version) {
+    if (!nodeVersion.startsWith('v'))
         return false
-    const major = process.version.split('.')[0].slice(1)
-    const minor = process.version.split('.')[1]
-    return !pMinor
-        ? Number(major) >= pMajor
-        : Number(major) >= pMajor && Number(minor) >= pMinor
+    const [majorStr, minorStr] = nodeVersion.slice(1).split('.')
+    const major = Number(majorStr)
+    const minor = Number(minorStr)
+    if (pMinor === undefined)
+        return major >= pMajor
+    return major > pMajor || (major === pMajor && minor >= pMinor)
 }

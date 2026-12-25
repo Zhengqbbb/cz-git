@@ -8,7 +8,7 @@ sitemap:
 
 # Usage
 
-> 「cz-git」 requires Node >=**v12.20**
+> 「cz-git」 requires Node >=**v22.12**
 
 ## As a dev dependency use
 

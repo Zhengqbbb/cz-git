@@ -1,7 +1,7 @@
+import { mkdirSync } from 'node:fs'
 import type { NoParamCallback } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
-import { mkdirp } from 'mkdirp'
 
 function checkPath(pth: string) {
     if (process.platform === 'win32') {
@@ -18,7 +18,7 @@ function checkPath(pth: string) {
 export function ensureDir(dir: string, cb: NoParamCallback) {
     try {
         checkPath(dir)
-        mkdirp.sync(dir)
+        mkdirSync(dir, { recursive: true })
         cb(null)
     }
     catch (err: any) {
