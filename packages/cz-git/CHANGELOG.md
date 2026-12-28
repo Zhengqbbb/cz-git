@@ -1,3 +1,12 @@
+## [1.14.2](https://github.com/Zhengqbbb/cz-git/compare/v1.14.1...v1.14.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **cz-git:** strip trailing slash from `apiEndpoint` before appending /chat/completions ([#271](https://github.com/Zhengqbbb/cz-git/issues/271)) ([4a2131b](https://github.com/Zhengqbbb/cz-git/commit/4a2131b1de1e223f670038eeb9f4646200b190b8))
+
+
+
 ## [1.14.1](https://github.com/Zhengqbbb/cz-git/compare/v1.14.0...v1.14.1) (2026-11-28)
 
 
