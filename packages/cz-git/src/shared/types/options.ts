@@ -183,7 +183,7 @@ export interface CommitizenGitOptions {
      * @default { fd: "docs: fix typos" }
      * @use commitizen CLI: "cz_alias=fd cz"
      * @use czg CLI: "czg --alias=fd" | "czg :fd"
-     * @note use commitizen CLI will meet process not exit. cz-git can't resolve it.
+     * @note on commitizen < 4.3.1 the process may not exit after commit (fixed in commitizen >= 4.3.1 / v5)
      */
     alias?: Record<string, string>
 

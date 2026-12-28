@@ -119,7 +119,7 @@ See 'git commit --help' for more information.
 
 ## Installation
 
-> 「czg」 requires Node >=**v12.20**
+> 「czg」 requires Node >=**v22.12**
 
 ```sh
 npm install -g czg

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getMaxSubjectLength, getScopesList, isSingleItem } from '../src/shared'
+import { getMaxSubjectLength, getScopesList, isNodeVersionInRange, isSingleItem } from '../src/shared'
 
 /**
  * @description utils Test
@@ -115,5 +115,17 @@ describe('getScopesList()', () => {
     it('no hit scopeOverrides should return scopes', () => {
         const scopeOverrides = { test: [{ name: 'unitest' }] }
         expect(getScopesList(['feat', 'fix'], scopeOverrides, 'feat')).toEqual(['feat', 'fix'])
+    })
+})
+
+describe('isNodeVersionInRange()', () => {
+    it('compares major and minor versions accurately across major boundaries', () => {
+        expect(isNodeVersionInRange(22, 12, 'v22.11.0')).toBe(false)
+        expect(isNodeVersionInRange(22, 12, 'v22.12.0')).toBe(true)
+        expect(isNodeVersionInRange(22, 12, 'v22.18.0')).toBe(true)
+        expect(isNodeVersionInRange(22, 12, 'v24.0.0')).toBe(true)
+        expect(isNodeVersionInRange(22, 12, 'v20.19.0')).toBe(false)
+        expect(isNodeVersionInRange(22, undefined, 'v22.0.0')).toBe(true)
+        expect(isNodeVersionInRange(22, undefined, 'invalid')).toBe(false)
     })
 })

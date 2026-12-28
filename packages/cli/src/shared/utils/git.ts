@@ -121,9 +121,9 @@ export function gitCommit(repoPath: string, message: string, options: CommitOpti
             }
         }
         catch {
-            // for windows user
+            // windows doesn't allow opening existing hidden files in 'w' mode, fallback to 'r+'
             try {
-                const fd = openSync(commitMsgFile, 'w')
+                const fd = openSync(commitMsgFile, 'r+')
                 try {
                     writeSync(fd, dedent(message))
                     done(null)

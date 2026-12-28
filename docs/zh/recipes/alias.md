@@ -36,5 +36,5 @@ cz_alias=fd cz
 ![demo-gif](https://user-images.githubusercontent.com/40693636/176701915-3f57721a-a54b-4e23-8de6-4d205e01ef9f.gif) <!-- size=720x263 -->
 
 ::: warning
-已知问题：使用 Commitizen CLI 像 `cz_alias=fd cz`。commit 成功后会出现进程未退出。是因为 `cz-cli` 没有监听 Node.js `close` 事件，`cz-git` 无法处理。
+在 `commitizen < 4.3.1` 中，使用 `cz_alias=fd cz` 提交后可能出现进程未退出的问题（旧版 `cz-cli` 未在提交回调后主动退出）。升级至 `commitizen >= 4.3.1`（含 `v5`）或使用 `czg` 即可解决。
 :::

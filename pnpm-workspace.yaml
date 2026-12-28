@@ -36,7 +36,6 @@ catalog:
   "dedent": "^1.5.3"
   "https-proxy-agent": "5.0.1"
   "minimist": "^1.2.8"
-  "mkdirp": "^3.0.1"
   "node-fetch-cjs": "3.3.2"
   "pkg-dir": "5.0.0"
   "tmp": "^0.2.7"
@@ -44,8 +43,8 @@ catalog:
 catalogs:
   # As adapter cz-git needs keep with commitizen's inquirer (https://github.com/commitizen/cz-cli) same version
   inquirer:
-    "@types/inquirer": "8.2.5"
-    "inquirer": "8.2.5"
+    "@types/inquirer": "8.2.7"
+    "inquirer": "8.2.7"
 
   # rimraf v4 requires node >= v14
   rimraf:

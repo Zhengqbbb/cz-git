@@ -65,7 +65,7 @@ added 1 package in 0.552s
 
 ## Usage
 
-> 「cz-git」 requires Node >=**v12.20**
+> 「cz-git」 requires Node >=**v22.12**
 
 [⇒ Get Started](https://cz-git.qbb.sh/guide/)
 
