@@ -14,7 +14,7 @@ node ./packages/@cz-git/plugin-inquirer/examples/input.js
 
 # or
 
-pnpm example:checkbox
-pnpm example:list
-pnpm example:input
+pnpm demo:checkbox
+pnpm demo:list
+pnpm demo:input
 ```
